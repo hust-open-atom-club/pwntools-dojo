@@ -8,17 +8,20 @@ void print_flag()
 	char flag[100];
 
 	fp = fopen("/flag", "r");
-
 	if (!fp) {
 		perror("[-] fopen failed");
+		return;
 	}
 
 	p = fgets(flag, sizeof(flag), fp);
 	if (!p) {
-		perror("[-] fgets failed");
+		if (ferror(fp)) {
+			perror("[-] fgets failed");
+		}
 		fclose(fp);
+		return;
 	}
-	
+
 	printf("%s", flag);
 
 	fclose(fp);
